@@ -9,12 +9,20 @@ public class EstatisticaJogador {
     private int minutosJogados;
 
     public EstatisticaJogador() {
-        this.partidas = 0;
-        this.gols = 0;
-        this.assistencias = 0;
-        this.cartoesAmarelos = 0;
-        this.cartoesVermelhos = 0;
-        this.minutosJogados = 0;
+        this(0, 0, 0, 0, 0, 0);
+    }
+
+    public EstatisticaJogador(int partidas, int gols, int assistencias, int cartoesAmarelos, int cartoesVermelhos, int minutosJogados) {
+        carregarDados(partidas, gols, assistencias, cartoesAmarelos, cartoesVermelhos, minutosJogados);
+    }
+
+    public void carregarDados(int partidas, int gols, int assistencias, int cartoesAmarelos, int cartoesVermelhos, int minutosJogados) {
+        this.partidas = partidas;
+        this.gols = gols;
+        this.assistencias = assistencias;
+        this.cartoesAmarelos = cartoesAmarelos;
+        this.cartoesVermelhos = cartoesVermelhos;
+        this.minutosJogados = minutosJogados;
     }
 
     public int getPartidas() { return partidas; }
@@ -24,18 +32,32 @@ public class EstatisticaJogador {
     public int getCartoesVermelhos() { return cartoesVermelhos; }
     public int getMinutosJogados() { return minutosJogados; }
 
-    public void adicionarPartida(int minutos) {
-        this.partidas++;
-        this.minutosJogados += minutos;
+    public void adicionarPartidas(int qtd, int minutos) {
+        if (qtd > 0) this.partidas += qtd;
+        if (minutos > 0) this.minutosJogados += minutos;
     }
 
-    public void adicionarGol() { this.gols++; }
-    public void adicionarAssistencia() { this.assistencias++; }
-    public void adicionarCartaoAmarelo() { this.cartoesAmarelos++; }
-    public void adicionarCartaoVermelho() { this.cartoesVermelhos++; }
+    public void adicionarGols(int qtd) {
+        if (qtd > 0) this.gols += qtd;
+    }
 
-    public double calcularMediaGolsPorPartida() {
-        if (partidas == 0) return 0.0;
-        return (double) gols / partidas;
+    public void adicionarAssistencias(int qtd) {
+        if (qtd > 0) this.assistencias += qtd;
+    }
+
+    public void adicionarCartoesAmarelos(int qtd) {
+        if (qtd > 0) this.cartoesAmarelos += qtd;
+    }
+
+    public void adicionarCartoesVermelhos(int qtd) {
+        if (qtd > 0) this.cartoesVermelhos += qtd;
+    }
+
+    public double calcularMediaGolsPorJogo() {
+        return partidas == 0 ? 0.0 : (double) gols / partidas;
+    }
+
+    public double calcularParticipacoesEmGols() {
+        return gols + assistencias;
     }
 }

@@ -10,21 +10,13 @@ public class Tecnico extends CorpoTecnico {
         this.vitoriasNoAno = 0;
     }
 
-    public double getBonusVitoria() {
-        return bonusVitoria;
-    }
+    public double getBonusVitoria() { return bonusVitoria; }
+    public void setBonusVitoria(double bonusVitoria) { this.bonusVitoria = bonusVitoria; }
+    public int getVitoriasNoAno() { return vitoriasNoAno; }
+    public void setVitoriasNoAno(int vitoriasNoAno) { this.vitoriasNoAno = vitoriasNoAno; }
 
-    public void setBonusVitoria(double bonusVitoria) {
-        this.bonusVitoria = bonusVitoria;
-    }
-
-    public int getVitoriasNoAno() {
-        return vitoriasNoAno;
-    }
-
-    public void registrarVitoria() {
-        vitoriasNoAno++;
-        System.out.println("Vitória registrada para o técnico " + nome + "! Total: " + vitoriasNoAno);
+    public void registrarVitorias(int quantidade) {
+        if (quantidade > 0) this.vitoriasNoAno += quantidade;
     }
 
     @Override
@@ -33,9 +25,17 @@ public class Tecnico extends CorpoTecnico {
     }
 
     @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Cargo: Técnico Principal");
-        System.out.println("Vitórias no Ano: " + vitoriasNoAno);
+    public String getTipoCategoria() { return "Técnico"; }
+
+    @Override
+    public String getDetalhesEspecificos() {
+        return String.format("%s | Vitórias: %d", especialidade, vitoriasNoAno);
+    }
+
+    @Override
+    public String toCSV() {
+        return String.format("TECNICO;%d;%s;%d;%.2f;%b;%s;%.2f;%d",
+                id, nome, idade, salarioBase, contratoAtivo, especialidade, bonusVitoria, vitoriasNoAno)
+                .replace(",", ".");
     }
 }

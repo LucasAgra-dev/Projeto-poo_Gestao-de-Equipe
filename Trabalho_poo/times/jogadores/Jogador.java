@@ -15,81 +15,64 @@ public class Jogador extends Membro implements IEstatistico {
         this.estatisticas = new EstatisticaJogador();
     }
 
-    public int getNumeroCamisa() {
-        return numeroCamisa;
-    }
+    public int getNumeroCamisa() { return numeroCamisa; }
+    public void setNumeroCamisa(int numeroCamisa) { this.numeroCamisa = numeroCamisa; }
+    public String getPosicao() { return posicao; }
+    public void setPosicao(String posicao) { this.posicao = posicao; }
+    public EstatisticaJogador getEstatisticas() { return estatisticas; }
 
-    public void setNumeroCamisa(int numeroCamisa) {
-        this.numeroCamisa = numeroCamisa;
-    }
-
-    public String getPosicao() {
-        return posicao;
-    }
-
-    public void setPosicao(String posicao) {
-        this.posicao = posicao;
-    }
-
-    public EstatisticaJogador getEstatisticas() {
-        return estatisticas;
+    @Override
+    public void registrarPartidas(int qtdPartidas, int minutosTotais) {
+        estatisticas.adicionarPartidas(qtdPartidas, minutosTotais);
     }
 
     @Override
-    public void registrarPartida(int minutos) {
-        estatisticas.adicionarPartida(minutos);
-        System.out.println("Partida registrada para " + nome + " (" + minutos + " min em campo).");
+    public void registrarGols(int quantidade) {
+        estatisticas.adicionarGols(quantidade);
     }
 
     @Override
-    public void registrarGol() {
-        estatisticas.adicionarGol();
-        System.out.println("Gol marcado por " + nome + "!");
+    public void registrarAssistencias(int quantidade) {
+        estatisticas.adicionarAssistencias(quantidade);
     }
 
     @Override
-    public void registrarAssistencia() {
-        estatisticas.adicionarAssistencia();
-        System.out.println("Assistência computada para " + nome + "!");
+    public void registrarCartoesAmarelos(int quantidade) {
+        estatisticas.adicionarCartoesAmarelos(quantidade);
     }
 
     @Override
-    public void registrarCartaoAmarelo() {
-        estatisticas.adicionarCartaoAmarelo();
-        System.out.println("Cartão amarelo aplicado a " + nome + ".");
+    public void registrarCartoesVermelhos(int quantidade) {
+        estatisticas.adicionarCartoesVermelhos(quantidade);
     }
 
     @Override
-    public void registrarCartaoVermelho() {
-        estatisticas.adicionarCartaoVermelho();
-        System.out.println("Cartão vermelho aplicado a " + nome + "!");
-    }
-
-    @Override
-    public void exibirRelatorioEstatistico() {
-        System.out.println("\n=== ESTATÍSTICAS DO JOGADOR: " + nome + " ===");
-        System.out.println("Posição: " + posicao + " | Camisa: nº " + numeroCamisa);
-        System.out.println("Partidas Jogadas: " + estatisticas.getPartidas());
-        System.out.println("Minutos em Campo: " + estatisticas.getMinutosJogados());
-        System.out.println("Gols Marcados: " + estatisticas.getGols());
-        System.out.println("Assistências: " + estatisticas.getAssistencias());
-        System.out.printf("Média de Gols/Jogo: %.2f\n", estatisticas.calcularMediaGolsPorPartida());
-        System.out.println("Cartões Amarelos: " + estatisticas.getCartoesAmarelos());
-        System.out.println("Cartões Vermelhos: " + estatisticas.getCartoesVermelhos());
-    }
+    public void exibirRelatorioEstatistico() {}
 
     @Override
     public double calcularSalarioTotal() {
-        double bonusEstatistico = (estatisticas.getGols() * 500.0) + (estatisticas.getAssistencias() * 300.0);
-        return salarioBase + bonusEstatistico;
+        double bonus = (estatisticas.getGols() * 500.0) + (estatisticas.getAssistencias() * 300.0);
+        return salarioBase + bonus;
     }
 
     @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Função: Jogador");
-        System.out.println("Posição: " + posicao);
-        System.out.println("Camisa: nº " + numeroCamisa);
-        System.out.println("Gols: " + estatisticas.getGols() + " | Assistências: " + estatisticas.getAssistencias());
+    public String getTipoCategoria() { return "Jogador"; }
+
+    @Override
+    public String getDetalhesEspecificos() {
+        return String.format("%s (#%d) | %dJ  %dG  %dA",
+                posicao, numeroCamisa,
+                estatisticas.getPartidas(),
+                estatisticas.getGols(),
+                estatisticas.getAssistencias());
+    }
+
+    @Override
+    public String toCSV() {
+        return String.format("JOGADOR;%d;%s;%d;%.2f;%b;%d;%s;%d;%d;%d;%d;%d;%d",
+                id, nome, idade, salarioBase, contratoAtivo, numeroCamisa, posicao,
+                estatisticas.getPartidas(), estatisticas.getGols(), estatisticas.getAssistencias(),
+                estatisticas.getCartoesAmarelos(), estatisticas.getCartoesVermelhos(), estatisticas.getMinutosJogados())
+                .replace(",", ".");
     }
 }

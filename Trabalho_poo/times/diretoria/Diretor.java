@@ -8,13 +8,8 @@ public class Diretor extends CorpoDiretoria {
         this.verbaAlocada = verbaAlocada;
     }
 
-    public double getVerbaAlocada() {
-        return verbaAlocada;
-    }
-
-    public void setVerbaAlocada(double verbaAlocada) {
-        this.verbaAlocada = verbaAlocada;
-    }
+    public double getVerbaAlocada() { return verbaAlocada; }
+    public void setVerbaAlocada(double verbaAlocada) { this.verbaAlocada = verbaAlocada; }
 
     @Override
     public double calcularSalarioTotal() {
@@ -22,9 +17,17 @@ public class Diretor extends CorpoDiretoria {
     }
 
     @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Cargo: Diretor Executivo");
-        System.out.printf("Verba sob Gestão: R$ %.2f\n", verbaAlocada);
+    public String getTipoCategoria() { return "Diretor"; }
+
+    @Override
+    public String getDetalhesEspecificos() {
+        return "Depto: " + departamento + " | Verba: R$ " + String.format("%.2f", verbaAlocada);
+    }
+
+    @Override
+    public String toCSV() {
+        return String.format("DIRETOR;%d;%s;%d;%.2f;%b;%s;%.2f",
+                id, nome, idade, salarioBase, contratoAtivo, departamento, verbaAlocada)
+                .replace(",", ".");
     }
 }

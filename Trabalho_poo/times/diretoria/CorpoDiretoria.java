@@ -10,17 +10,6 @@ public abstract class CorpoDiretoria extends Membro {
         this.departamento = departamento;
     }
 
-    public String getDepartamento() {
-        return departamento;
-    }
-
-    public void setDepartamento(String departamento) {
-        this.departamento = departamento;
-    }
-
-    @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Departamento: " + departamento);
-    }
+    public String getDepartamento() { return departamento; }
+    public void setDepartamento(String departamento) { this.departamento = departamento; }
 }

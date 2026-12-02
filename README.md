@@ -1,23 +1,19 @@
-# Sistema de Gerenciamento de Clube de Futebol
+# FutManager GUI - Sistema de Gerenciamento de Clube de Futebol
 
 ## Descrição das Funcionalidades
-O **FutManager CLI** é um sistema desenvolvido em Java para gerenciar os membros de um clube de futebol profissional. O sistema conta com os pilares da Programação Orientada a Objetos (Encapsulamento, Herança, Abstração e Polimorfismo) e oferece as seguintes operações de CRUD via CLI:
+O **FutManager GUI** é uma aplicação desktop em Java desenvolvida com **Java Swing** e **Persistência em CSV** para gerenciar o elenco, corpo técnico e diretoria de um clube de futebol[cite: 14, 15].
 
-1. **Adicionar Membro:** Permite cadastrar Jogadores (Atacante, Goleiro), Corpo Técnico (Técnico) e Diretoria (Diretor) com validações básicas e campos específicos por categoria.
-2. **Listar Elenco:** Exibe as informações detalhadas de cada membro cadastrado e calcula dinamicamente os salários totais com base em gratificações e bonificações de cada função.
-3. **Atualizar Registros:** Permite alterar dados como nome, idade e salário base utilizando a busca por ID.
-4. **Remover Registros:** Permite a demissão/desligamento de qualquer profissional cadastrado.
-
----
+- **Interface Gráfica Completa (GUI):** Janela organizada contendo caixas de texto (`JTextField`), menu suspenso dinâmico (`JComboBox`), caixa de seleção de contrato (`JCheckBox`) e tabela interativa (`JTable`)[cite: 15].
+- **CRUD Completo com Validação:** Inserção, listagem, atualização e exclusão de registros com tratamento de exceções numéricas e campos obrigatórios[cite: 14, 15].
+- **Persistência Automática em Arquivo:** Todas as alterações (cadastros, edições, remoções e estatísticas) são salvas automaticamente no arquivo `clube_dados.csv` e recarregadas na abertura do sistema[cite: 15].
+- **Estatísticas e Bonificações:** Registro de gols, assistências, cartões, partidas e vitórias que refletem diretamente no cálculo polimórfico do salário total.
 
 ## Como Executar o Projeto
 
 ### Pré-requisitos
-* Java Development Kit (JDK) versão 8 ou superior instalado.
+- Java Development Kit (JDK) 8 ou superior instalado.
 
 ### Passo a Passo
-
-1. **Abrir o Terminal/Prompt de Comando:**
-   Navegue até a pasta `src` do projeto:
+1. Abra o terminal na pasta `src` do projeto:
    ```bash
-   cd caminho/para/o/projeto/src
+   cd src

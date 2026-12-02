@@ -10,17 +10,6 @@ public abstract class CorpoTecnico extends Membro {
         this.especialidade = especialidade;
     }
 
-    public String getEspecialidade() {
-        return especialidade;
-    }
-
-    public void setEspecialidade(String especialidade) {
-        this.especialidade = especialidade;
-    }
-
-    @Override
-    public void mostrarInfo() {
-        super.mostrarInfo();
-        System.out.println("Especialidade: " + especialidade);
-    }
+    public String getEspecialidade() { return especialidade; }
+    public void setEspecialidade(String especialidade) { this.especialidade = especialidade; }
 }
